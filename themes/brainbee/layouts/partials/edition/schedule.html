@@ -1,0 +1,9 @@
+{{ with .Params.schedule }}
+<table class="schedule-table">
+  <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+  <tbody>
+    {{ range . }}<tr><td>{{ .time }}</td><td>{{ .activity | markdownify }}</td></tr>{{ end }}
+  </tbody>
+</table>
+{{ with $.Params.scheduleNote }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+{{ end }}

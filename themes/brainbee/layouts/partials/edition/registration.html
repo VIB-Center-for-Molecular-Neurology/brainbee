@@ -1,0 +1,36 @@
+{{/* Registration status box for an edition, driven by `registration.status`. */}}
+{{ $e := . }}
+{{ $r := .Params.registration | default dict }}
+{{ $status := $r.status | default "soon" }}
+{{ $year := .Params.year }}
+{{ $date := partial "edition/date.html" $e }}
+<div class="registration-box registration-{{ $status }}">
+  {{ if eq $status "soon" }}
+    <h3>Registration for {{ $year }} opens soon</h3>
+    <p>The {{ $year }} Belgian Brain Bee takes place on <strong>{{ $date }}</strong>. Registration is not open yet. Keep an eye on our <a href="{{ "/news/" | relURL }}">news page</a>: we'll announce it there as soon as registration opens.</p>
+  {{ else if eq $status "open" }}
+    <h3>Registration for {{ $year }} is open!</h3>
+    <p>The {{ $year }} Belgian Brain Bee takes place on <strong>{{ $date }}</strong>{{ with $e.Params.venue.name }} at <strong>{{ . }}</strong>{{ end }}.{{ with $r.deadline }} Register before <strong>{{ . }}</strong>.{{ end }}</p>
+  {{ else if eq $status "waitlist" }}
+    <h3>Capacity reached: join the waiting list</h3>
+    <p>Registration for the {{ $year }} championship is full, but <strong>open for the waiting list</strong>. If another student drops out, you might still be able to join.</p>
+  {{ else if eq $status "closed" }}
+    <h3>Registration for {{ $year }} is closed</h3>
+    <p>Registration for the {{ $year }} Belgian Brain Bee is closed. See you at the next edition!</p>
+  {{ else }}
+    {{ errorf "Brain Bee: unknown registration status %q in %s (use soon, open, waitlist or closed)" $status $e.File.Path }}
+  {{ end }}
+
+  {{ if in (slice "open" "waitlist") $status }}
+  <ol class="registration-steps">
+    <li><strong>Register yourself</strong>{{ with $r.deadline }} before {{ . }}{{ end }} via {{ with $r.formURL }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">the registration form</a>{{ else }}the registration form (link coming soon){{ end }}.</li>
+    <li><strong>Get a teacher recommendation.</strong> Ask your teacher or student support coordinator to complete the recommendation form and email it to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>. One form can cover multiple students from the same school. Your registration is not complete without a recommendation!
+      {{ if or $r.recommendationPDF $r.recommendationDOCX }}<br>📄 Download the template:
+        {{ with $r.recommendationPDF }}<a href="{{ . | relURL }}">PDF</a>{{ end }}{{ if and $r.recommendationPDF $r.recommendationDOCX }} | {{ end }}{{ with $r.recommendationDOCX }}<a href="{{ . | relURL }}">Word</a>{{ end }}
+      {{ end }}
+    </li>
+  </ol>
+  {{ with $r.formURL }}<a href="{{ . }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">{{ if eq $status "waitlist" }}Join the waiting list{{ else }}Register now{{ end }}</a>{{ end }}
+  {{ end }}
+  {{ with $r.notes }}<div class="registration-notes">{{ $e.RenderString (dict "display" "block") . }}</div>{{ end }}
+</div>

@@ -1,0 +1,12 @@
+{{/*
+  Returns the edition page for a given year, or the current edition when
+  the year is empty. Usage: {{ $e := partial "edition/get.html" "2026" }}
+*/}}
+{{ $e := false }}
+{{ with . }}
+  {{ $e = site.GetPage (printf "/competition/%v" .) }}
+  {{ if not $e }}{{ errorf "Brain Bee: no edition found for year %v (expected content/competition/%v/index.md)" . . }}{{ end }}
+{{ else }}
+  {{ $e = partial "edition/current.html" . }}
+{{ end }}
+{{ return $e }}

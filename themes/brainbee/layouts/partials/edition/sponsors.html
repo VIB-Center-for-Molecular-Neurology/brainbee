@@ -1,0 +1,14 @@
+{{ range .Params.sponsors }}{{ if .logos }}
+<div class="sponsor-tier-heading">
+  <hr><span{{ with .color }} style="color: {{ . | safeCSS }};"{{ end }}>{{ .symbol }}</span>
+  <h3>{{ .tier }}</h3>
+  <span{{ with .color }} style="color: {{ . | safeCSS }};"{{ end }}>{{ .symbol }}</span><hr>
+</div>
+<div class="sponsor-grid">
+  {{ range .logos }}
+  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .name }}">
+    <img src="{{ .logo | relURL }}" alt="{{ .name }}" class="sponsor-logo{{ with .size }} sponsor-logo-{{ . }}{{ end }}" loading="lazy">
+  </a>
+  {{ end }}
+</div>
+{{ end }}{{ end }}

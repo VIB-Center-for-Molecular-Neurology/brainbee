@@ -1,0 +1,8 @@
+{{ with .Params.importantDates }}
+<table class="dates-table">
+  <thead><tr><th>Milestone</th><th>Date</th><th>Details</th></tr></thead>
+  <tbody>
+    {{ range . }}<tr><td>{{ .milestone }}</td><td>{{ .date }}</td><td>{{ .details | markdownify }}</td></tr>{{ end }}
+  </tbody>
+</table>
+{{ end }}

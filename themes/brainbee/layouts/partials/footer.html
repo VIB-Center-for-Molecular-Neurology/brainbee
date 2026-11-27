@@ -1,35 +1,27 @@
 <footer class="site-footer">
-  <div class="footer-inner" style="display: flex; align-items: flex-end;">
+  <div class="footer-inner">
     <div class="footer-content">
       <p class="footer-logo">
-        <img src="{{ "images/BelgianBrainBee.png" | relURL }}" alt="{{ .Site.Title }} Logo" class="footer-logo-img" />
-        {{ .Site.Title }}
+        <img src="{{ "images/BelgianBrainBee.png" | relURL }}" alt="{{ site.Title }} Logo" class="footer-logo-img" />
+        {{ site.Title }}
       </p>
-      <p class="footer-tagline">{{ .Site.Params.tagline }}</p>
+      <p class="footer-tagline">{{ site.Params.tagline }}</p>
     </div>
 
-    <div class="footer-copy" style="text-align: right; margin-left: auto; padding: 1rem;">
-      <!-- Logos above the text -->
-      <div class="footer-logos-row" style="display: flex; justify-content: flex-end; align-items: center; gap: 2rem; margin-bottom: 1rem;">
-        <a href="https://cmn.sites.vib.be/en#/" target="_blank" rel="noopener noreferrer">
-          <img src="{{ "images/cmn.jpg" | relURL }}" alt="VIB-CMN" style="height: 45px; width: auto;">
+    <div class="footer-copy">
+      {{ with site.Params.footerLogos }}
+      <div class="footer-logos-row">
+        {{ range . }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ .logo | relURL }}" alt="{{ .name }}">
         </a>
-        <a href="https://belgianneuroscience.be/" target="_blank" rel="noopener noreferrer">
-          <img src="{{ "images/bsn.png" | relURL }}" alt="BSN" style="height: 45px; width: auto;">
-        </a>
-        <a href="https://www.uantwerpen.be/" target="_blank" rel="noopener noreferrer">
-          <img src="{{ "images/uantwerp.png" | relURL }}" alt="UAntwerp" style="height: 45px; width: auto;">
-        </a>
-        <a href="https://www.stopalzheimer.be/" target="_blank" rel="noopener noreferrer">
-          <img src="{{ "images/stop_alzheimer.png" | relURL }}" alt="Stop Alzheimer" style="height: 45px; width: auto;">
-        </a>
+        {{ end }}
       </div>
-
-      <p>&copy; {{ now.Year }} {{ .Site.Title }}. Part of the
-        <a href="https://www.thebrainbee.org/" target="_blank" rel="noopener noreferrer">
-          International Brain Bee</a>.
+      {{ end }}
+      <p>&copy; {{ now.Year }} {{ site.Title }}. Part of the
+        <a href="https://www.thebrainbee.org/" target="_blank" rel="noopener noreferrer">International Brain Bee</a>.
       </p>
-      <p>The Belgian Brain Bee is organised under the auspices of the <a href="https://belgianneuroscience.be/" target="_blank" rel="noopener noreferrer">Belgian Society for Neuroscience (BSN)</a>, hosted by the University of Antwerp (UAntwerpen), co-organised with <a href="https://cmn.sites.vib.be/en#/" target="_blank" rel="noopener noreferrer">VIB-CMN</a> and the UAntwerp Core Facilities <a href="https://www.neuromicssupportfacility.be/" target="_blank" rel="noopener noreferrer">NSF</a> and <a href="https://www.biomina.be/" target="_blank" rel="noopener noreferrer">BIOMINA</a>.</p>
+      {{ with site.Params.footerText }}<p>{{ . | markdownify }}</p>{{ end }}
     </div>
   </div>
 </footer>

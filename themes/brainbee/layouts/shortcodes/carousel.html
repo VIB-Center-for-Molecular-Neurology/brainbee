@@ -1,4 +1,12 @@
-{{/* Self-closing {{< carousel />}} uses the page's `photos` front matter; otherwise one "path | alt" per line. */}}
+{{/*
+  Photo carousel.
+    {{< carousel />}}                    photos from this page's `photos` front matter,
+                                         or from its edition's photos (front matter `edition: 2026`)
+    {{< carousel edition="2026" />}}     photos of a given edition
+    {{< carousel >}}                     one "path | alt" per line
+    /images/a.jpg | Some description
+    {{< /carousel >}}
+*/}}
 {{ $photos := slice }}
 {{ $inner := trim (string .Inner) " \t\r\n" }}
 {{ if $inner }}
@@ -11,7 +19,11 @@
       {{ $photos = $photos | append (dict "src" (trim (index $parts 0) " ") "alt" $alt) }}
     {{ end }}
   {{ end }}
-{{ else }}
+{{ else if .Get "edition" }}
+  {{ $photos = (partial "edition/get.html" (.Get "edition")).Params.photos }}
+{{ else if .Page.Params.photos }}
   {{ $photos = .Page.Params.photos }}
+{{ else if .Page.Params.edition }}
+  {{ $photos = (partial "edition/get.html" .Page.Params.edition).Params.photos }}
 {{ end }}
 {{ partial "carousel.html" $photos }}

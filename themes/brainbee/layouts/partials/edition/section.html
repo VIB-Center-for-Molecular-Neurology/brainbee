@@ -1,0 +1,38 @@
+{{/*
+  Renders one block of an edition with a heading, or nothing when empty.
+  Params (dict):
+    edition   the edition page
+    show      schedule | venue | dates | prizes | judges | sponsors | winners | photos | registration
+    title     optional heading override ("" = no heading)
+    fallback  optional markdown shown when there is no data yet
+    level     heading level (default 2)
+*/}}
+{{ $e := .edition }}
+{{ $show := .show }}
+{{ $titles := dict
+  "schedule" (printf "Day planning – %s" (partial "edition/date.html" $e))
+  "venue" "Venue"
+  "dates" "Important dates"
+  "prizes" "Prizes"
+  "judges" "Meet the judges"
+  "sponsors" "Sponsors"
+  "winners" "Winners"
+  "photos" "Photos"
+  "registration" ""
+}}
+{{ if not (isset $titles $show) }}
+  {{ errorf "Brain Bee: unknown edition block %q (use one of: schedule, venue, dates, prizes, judges, sponsors, winners, photos, registration)" $show }}
+{{ end }}
+{{ $title := index $titles $show }}
+{{ if isset . "title" }}{{ $title = .title }}{{ end }}
+{{ $level := .level | default 2 }}
+{{ $body := trim (partial (printf "edition/%s.html" $show) $e) " \n\t" }}
+{{ if not $body }}
+  {{ with .fallback }}{{ $body = $e.RenderString (dict "display" "block") . }}{{ end }}
+{{ end }}
+{{ with $body }}
+<section class="edition-block edition-{{ $show }}">
+  {{ with $title }}<h{{ $level }} id="{{ anchorize . }}">{{ . }}</h{{ $level }}>{{ end }}
+  {{ . | safeHTML }}
+</section>
+{{ end }}

@@ -3,6 +3,12 @@
   <header class="page-header">
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+    {{ if eq .Section "news" }}
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      {{ with .Params.edition }}{{ with partial "edition/get.html" . }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    </p>
+    {{ end }}
   </header>
   <div class="page-body">
     {{ .Content }}

@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $e := . }}
+{{ $upcoming := partial "edition/is-upcoming.html" . }}
+{{ $isCurrent := eq (partial "edition/current.html" .) . }}
+<article class="page-content edition-page">
+  <header class="page-header">
+    <span class="edition-badge {{ if $upcoming }}is-upcoming{{ else }}is-past{{ end }}">
+      {{ with .Params.edition }}{{ . }} edition · {{ end }}{{ if $upcoming }}Upcoming{{ else }}Past edition{{ end }}
+    </span>
+    <h1>{{ .Title }}</h1>
+    <p class="subtitle">📅 {{ partial "edition/date.html" . }} · 📍 {{ partial "edition/venue-name.html" . }}</p>
+  </header>
+  <div class="page-body">
+    {{ .Content }}
+
+    {{ if and $upcoming $isCurrent }}
+      {{ partial "edition/section.html" (dict "edition" . "show" "registration") }}
+    {{ end }}
+
+    {{ partial "edition/section.html" (dict "edition" . "show" "winners" "title" "Results") }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "photos" "title" "Impressions") }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "schedule") }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "venue") }}
+    {{ if $upcoming }}{{ partial "edition/section.html" (dict "edition" . "show" "dates") }}{{ end }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "prizes") }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "judges" "title" (cond $upcoming "Meet the judges" "The jury")) }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "sponsors" "title" (printf "Sponsors & partners %v" .Params.year)) }}
+
+    {{ $news := where (where site.RegularPages "Section" "news") "Params.edition" .Params.year }}
+    {{ with $news }}
+    <section class="edition-block edition-news">
+      <h2>News about this edition</h2>
+      <ul>
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">({{ .Date.Format "2 January 2006" }})</time></li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
+
+    <p class="mt-2"><a href="{{ "/competition/" | relURL }}">← General information &amp; all editions</a></p>
+  </div>
+</article>
+{{ end }}

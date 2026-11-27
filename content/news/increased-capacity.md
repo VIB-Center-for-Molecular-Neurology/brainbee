@@ -1,6 +1,7 @@
 ---
 title: "We increased the capacity!"
 date: 2026-06-04
+edition: 2026
 draft: false
 summary: "Registration went fast..."
 ---

@@ -1,0 +1,20 @@
+{{ with .Params.winners }}
+{{ $sorted := sort . "rank" }}
+{{ range where $sorted "rank" 1 }}
+<div class="winner-card">
+  {{ $name := .name }}{{ with .image }}<img src="{{ . | relURL }}" alt="{{ $name }}">{{ end }}
+  <h4>🏆 {{ .name }}</h4>
+</div>
+{{ end }}
+{{ with where $sorted "rank" "gt" 1 }}
+<div class="top5-grid">
+  {{ range . }}
+  <div class="top5-card">
+    <span class="rank">{{ .rank }}</span>
+    {{ $name := .name }}{{ with .image }}<img src="{{ . | relURL }}" alt="{{ $name }}">{{ end }}
+    <h4>{{ .name }}</h4>
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+{{ end }}

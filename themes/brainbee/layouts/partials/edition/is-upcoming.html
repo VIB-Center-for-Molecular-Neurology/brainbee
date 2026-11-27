@@ -1,0 +1,6 @@
+{{/* Returns true when the edition's eventDate is today or later (at build time). */}}
+{{ $upcoming := false }}
+{{ with .Params.eventDate }}
+  {{ $upcoming = ge ((time.AsTime .).AddDate 0 0 1).Unix now.Unix }}
+{{ end }}
+{{ return $upcoming }}

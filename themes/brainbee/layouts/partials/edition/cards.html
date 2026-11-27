@@ -1,0 +1,14 @@
+{{/* Cards for all editions (newest first). Context: any page. */}}
+<div class="post-list edition-cards">
+  {{ range partial "edition/all.html" . }}
+  {{ $upcoming := partial "edition/is-upcoming.html" . }}
+  <article class="post-card edition-card">
+    {{ with .Params.image }}<img class="card-thumb" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+    <span class="edition-badge {{ if $upcoming }}is-upcoming{{ else }}is-past{{ end }}">{{ with .Params.edition }}{{ . }} edition · {{ end }}{{ if $upcoming }}Upcoming{{ else }}Past edition{{ end }}</span>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="edition-meta">📅 {{ partial "edition/date.html" . }}<br>📍 {{ partial "edition/venue-name.html" . }}</p>
+    {{ range where (.Params.winners | default slice) "rank" 1 }}<p>🏆 Champion: <strong>{{ .name }}</strong></p>{{ end }}
+    <a href="{{ .RelPermalink }}" class="read-more">{{ if $upcoming }}Date, venue, programme & registration{{ else }}Results, photos & more{{ end }} →</a>
+  </article>
+  {{ end }}
+</div>

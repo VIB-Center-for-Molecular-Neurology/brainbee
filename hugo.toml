@@ -15,6 +15,32 @@ summaryLength = 40
   tagline = "Inspiring the next generation of neuroscientists."
   organizer = "VIB Center for Molecular Neurology"
   organizerURL = "https://cmn.sites.vib.be/en#/"
+  email = "brainbeebelgium@gmail.com"
+
+  # The "current" edition (shown on the Competition, Registration, Sponsors and
+  # Home pages) is automatically the edition with the highest year in
+  # content/competition/. Uncomment to pin a specific year instead:
+  # currentEdition = 2027
+
+  footerText = "The Belgian Brain Bee is organised under the auspices of the [Belgian Society for Neuroscience (BSN)](https://belgianneuroscience.be/), hosted by the University of Antwerp (UAntwerpen), co-organised with [VIB-CMN](https://cmn.sites.vib.be/en#/) and the UAntwerp Core Facilities [NSF](https://www.neuromicssupportfacility.be/) and [BIOMINA](https://www.biomina.be/)."
+
+  # Logos shown in the footer of every page (organising partners, not per-edition sponsors).
+  [[params.footerLogos]]
+    name = "VIB-CMN"
+    logo = "/images/sponsors/cmn.jpg"
+    url = "https://cmn.sites.vib.be/en#/"
+  [[params.footerLogos]]
+    name = "BSN"
+    logo = "/images/sponsors/bsn.png"
+    url = "https://belgianneuroscience.be/"
+  [[params.footerLogos]]
+    name = "UAntwerp"
+    logo = "/images/sponsors/uantwerp.png"
+    url = "https://www.uantwerpen.be/"
+  [[params.footerLogos]]
+    name = "Stop Alzheimer"
+    logo = "/images/sponsors/stop_alzheimer.png"
+    url = "https://www.stopalzheimer.be/"
 
   [params.hero]
     title = "Brain Bee Belgium"
@@ -65,7 +91,9 @@ summaryLength = 40
   url = "/about/"
   weight = 2
 
+# The Competition menu automatically gets a dropdown with one entry per edition.
 [[menus.main]]
+  identifier = "competition"
   name = "Competition"
   url = "/competition/"
   weight = 3
@@ -75,7 +103,6 @@ summaryLength = 40
   url = "/registration/"
   weight = 4
 
-
 [[menus.main]]
   name = "News"
   url = "/news/"
@@ -84,16 +111,16 @@ summaryLength = 40
 [[menus.main]]
   name = "Organisation"
   url = "/organisation/"
-  weight = 6
+  weight = 7
 
 [[menus.main]]
   name = "Sponsors"
   url = "/sponsors/"
-  weight = 7
+  weight = 8
 
 [[menus.main]]
   name = "FAQ"
-  url = "/FAQ/"
+  url = "/faq/"
   weight = 51
 
 [[menus.main]]

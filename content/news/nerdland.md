@@ -1,6 +1,7 @@
 ---
 title: "Our first jury members are known..."
 date: 2026-05-19
+edition: 2026
 draft: false
 summary: "Nerdland Podcast will be joining us at the very first edition of Brain Bee Belgium!"
 ---

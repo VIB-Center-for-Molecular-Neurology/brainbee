@@ -1,0 +1,12 @@
+{{ with .Params.judges }}
+<div class="judges-grid">
+  {{ range . }}
+  <div class="judge-card">
+    {{ $name := .name }}{{ with .image }}<img src="{{ . | relURL }}" alt="{{ $name }}" loading="lazy">{{ end }}
+    <h4>{{ .name }}</h4>
+    {{ with .bio }}<p>{{ . }}</p>{{ end }}
+    {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Learn more →</a>{{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

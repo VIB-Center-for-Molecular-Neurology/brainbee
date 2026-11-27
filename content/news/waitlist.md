@@ -1,6 +1,7 @@
 ---
 title: "Capacity reached - join the waitlist!"
 date: 2026-06-07
+edition: 2026
 draft: false
 summary: "The spots filled incredibly fast - if you register now, you will join the waitlist."
 ---

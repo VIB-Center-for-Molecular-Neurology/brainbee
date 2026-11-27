@@ -554,10 +554,9 @@ ul, ol {
 .footer-inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
   gap: 2rem;
-  align-items: start;
+  align-items: flex-end;
 }
 
 .footer-logo {
@@ -586,6 +585,9 @@ ul, ol {
 }
 
 .footer-copy {
+  text-align: right;
+  margin-left: auto;
+  padding: 1rem;
   font-size: 0.82rem;
   color: var(--color-text-muted);
   line-height: 1.6;
@@ -760,4 +762,197 @@ ul, ol {
 
 .toggle-answer {
   padding: 1rem 1.25rem;
+}
+
+/* ============================================
+   Editions
+   ============================================ */
+
+/* Footer logo row (configured via params.footerLogos) */
+.footer-logos-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+.footer-logos-row img {
+  height: 45px;
+  width: auto;
+}
+
+/* "Next edition" banner in the hero */
+.hero-edition {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-dark);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.hero-edition:hover { box-shadow: var(--shadow-hover); text-decoration: none; }
+.hero-edition-label {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--color-secondary);
+}
+.hero-edition + .btn { display: table; margin: 0 auto; }
+
+/* Status badge on edition pages & cards */
+.edition-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.edition-badge.is-upcoming { background: var(--color-accent); color: var(--color-dark); }
+.edition-badge.is-past { background: var(--color-bg-alt); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+.edition-meta { color: var(--color-text-muted); }
+.edition-block { margin-top: 2.5rem; }
+.post-meta { color: var(--color-text-muted); font-size: 0.9rem; }
+
+/* Registration status box */
+.registration-box {
+  background: var(--color-bg-alt);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.registration-box h3 { margin-top: 0; }
+.registration-box.registration-open { border-left-color: #4caf50; }
+.registration-box.registration-waitlist { border-left-color: var(--color-accent); }
+.registration-steps li { margin-bottom: 0.5rem; }
+
+/* Sponsors */
+.sponsor-tier-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 4rem 0 2rem 0;
+}
+.sponsor-tier-heading hr {
+  flex: 1;
+  border: none;
+  border-top: 2px solid #666;
+}
+.sponsor-tier-heading h3 { margin: 0; text-align: center; }
+.sponsor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+.sponsor-grid a {
+  flex: 0 1 calc(33.33% - 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sponsor-grid img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 60px;
+}
+.sponsor-grid img.sponsor-logo-large { max-height: 100px; }
+.sponsor-grid img.sponsor-logo-xlarge { max-height: 150px; }
+
+/* Past winners list */
+.past-winners { list-style: none; padding-left: 0; }
+.past-winners li { margin-bottom: 0.4rem; }
+
+@media (max-width: 768px) {
+  .sponsor-grid a { flex-basis: calc(50% - 2rem); }
+  .hero-edition { border-radius: var(--radius); }
+}
+
+/* --- Competition dropdown in the main menu --- */
+.has-dropdown { position: relative; }
+.dropdown-caret { font-size: 0.75em; }
+.nav-dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  background: #ffffff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  border-top: 3px solid var(--color-secondary);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  z-index: 150;
+}
+.has-dropdown:hover .nav-dropdown,
+.has-dropdown:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* only highlight the active entry, not every link of the active section */
+.nav-item.has-dropdown.active .nav-dropdown a { background: none; color: var(--color-text); }
+.nav-item .nav-dropdown a:hover,
+.nav-item .nav-dropdown li.active a {
+  background: rgba(197, 123, 138, 0.12);
+  color: var(--color-secondary);
+}
+.dropdown-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: var(--color-accent);
+  color: var(--color-dark);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+/* Edition cards on the competition page */
+.edition-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.nav-dropdown a { white-space: nowrap; }
+.edition-card h3 { margin-top: 0.25rem; }
+
+@media (max-width: 768px) {
+  .nav-list {
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+  }
+  .dropdown-caret { display: none; }
+  .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border-top: none;
+    padding: 0 0 0 1rem;
+    min-width: 0;
+  }
 }

@@ -1,0 +1,24 @@
+{{/*
+  Sponsors page: sponsors of the current edition. When the current edition
+  has none yet, shows a call for sponsors plus the most recent edition that
+  did have sponsors.
+*/}}
+{{ $current := partial "edition/current.html" . }}
+{{ with $current }}
+  {{ if .Params.sponsors }}
+    {{ partial "edition/section.html" (dict "edition" . "show" "sponsors" "title" (printf "Sponsors of the %v edition" .Params.year)) }}
+  {{ else }}
+    <div class="registration-box">
+      <h3>Become a sponsor of Brain Bee Belgium {{ .Params.year }}!</h3>
+      <p>We are currently looking for sponsors and partners for the {{ .Params.year }} edition on <strong>{{ partial "edition/date.html" . }}</strong>. Interested in inspiring the next generation of neuroscientists? Contact us at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+    </div>
+    {{ $year := .Params.year }}
+    {{ $previous := false }}
+    {{ range where (partial "edition/all.html" .) "Params.year" "lt" $year }}
+      {{ if and (not $previous) .Params.sponsors }}{{ $previous = . }}{{ end }}
+    {{ end }}
+    {{ with $previous }}
+      {{ partial "edition/section.html" (dict "edition" . "show" "sponsors" "title" (printf "Thank you to the sponsors of %v!" .Params.year)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}

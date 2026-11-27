@@ -4,6 +4,15 @@
   <div class="hero-content">
     <h1 class="hero-title">{{ $hero.title | default .Site.Title }}</h1>
     <p class="hero-subtitle">{{ $hero.subtitle | default .Site.Params.description }}</p>
+    {{ with partial "edition/current.html" . }}
+    {{ if partial "edition/is-upcoming.html" . }}
+    <a class="hero-edition" href="{{ .RelPermalink }}">
+      <span class="hero-edition-label">Next edition</span>
+      <span class="hero-edition-date">📅 {{ partial "edition/date.html" . }}</span>
+      <span class="hero-edition-venue">📍 {{ partial "edition/venue-name.html" . }}</span>
+    </a>
+    {{ end }}
+    {{ end }}
     {{ with $hero.cta }}
     <a href="{{ .url }}" class="btn btn-primary">{{ .text }}</a>
     {{ end }}
@@ -16,7 +25,9 @@
   <div class="section-inner">
     <h2>{{ .Title }}</h2>
     <p>{{ .Summary }}</p>
-    {{ with .Params.photos }}{{ partial "carousel.html" . }}{{ end }}
+    {{ $photos := .Params.photos }}
+    {{ if and (not $photos) .Params.edition }}{{ $photos = (partial "edition/get.html" .Params.edition).Params.photos }}{{ end }}
+    {{ with $photos }}{{ partial "carousel.html" . }}{{ end }}
     <a href="{{ .RelPermalink }}" class="btn btn-primary">Read the full story</a>
   </div>
 </section>

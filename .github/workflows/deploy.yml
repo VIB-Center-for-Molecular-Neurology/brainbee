@@ -8,6 +8,11 @@ on:
  
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+  # Rebuild every Monday so date-based labels (e.g. "Upcoming" vs "Past
+  # edition", the "Next edition" banner) update without needing a commit.
+  schedule:
+    - cron: "0 5 * * 1"
  
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -31,7 +36,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.128.0
+      HUGO_VERSION: 0.159.1   # keep in sync with the version used locally (`hugo version`)
     steps:
       - name: Install Hugo CLI
         run: |

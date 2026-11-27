@@ -1,0 +1,16 @@
+{{/*
+  Returns the "current" edition page.
+  - If `params.currentEdition` is set in hugo.toml, that year is used.
+  - Otherwise: the edition with the highest `year` (drafts are ignored).
+  Usage: {{ $e := partial "edition/current.html" . }}
+*/}}
+{{ $current := false }}
+{{ with site.Params.currentEdition }}
+  {{ $current = site.GetPage (printf "/competition/%v" .) }}
+{{ end }}
+{{ if not $current }}
+  {{ with first 1 (partial "edition/all.html" .) }}
+    {{ $current = index . 0 }}
+  {{ end }}
+{{ end }}
+{{ return $current }}

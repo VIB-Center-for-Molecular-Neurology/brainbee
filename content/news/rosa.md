@@ -1,6 +1,7 @@
 ---
 title: "New jury member..."
 date: 2026-05-29
+edition: 2026
 draft: false
 summary: "No one other than Rosa Rademakers will be part of the jury panel!"
 ---
@@ -11,5 +12,5 @@ She earned this price for her 2011 discovery identifying the most common cause o
 
 We are very excited to welcome her as part of the jury!
 
-<img src="/images/Rosa-Rademakers.jpg" alt="Rosa" width="400px" style="margin-bottom: 0.5rem;">
+<img src="/images/news/Rosa-Rademakers.jpg" alt="Rosa" width="400px" style="margin-bottom: 0.5rem;">
 

@@ -2,8 +2,8 @@
   <div class="header-inner">
     <div class="logo">
       <a href="{{ "/" | relURL }}">
-        <img src="{{ "images/BelgianBrainBee.png" | relURL }}" alt="{{ .Site.Title }} Logo" class="header-logo-img" />
-        <span class="logo-text"> {{ .Site.Title }}</span>
+        <img src="{{ "images/BelgianBrainBee.png" | relURL }}" alt="{{ site.Title }} Logo" class="header-logo-img" />
+        <span class="logo-text"> {{ site.Title }}</span>
       </a>
     </div>
     <nav class="main-nav" aria-label="Main navigation">
@@ -12,13 +12,28 @@
         <span></span><span></span><span></span>
       </label>
       <ul class="nav-list">
-        {{ range .Site.Menus.main }}
-        <li class="nav-item{{ if $.IsMenuCurrent "main" . }} active{{ end }}">
-          <a href="{{ .URL }}" {{ if .HasChildren }}aria-haspopup="true"{{ end }}>{{ .Name }}</a>
-        </li>
+        {{ range site.Menus.main }}
+        {{ if eq .Identifier "competition" }}
+          {{/* Competition: dropdown with general info + one entry per edition */}}
+          {{ $inSection := eq $.Section "competition" }}
+          <li class="nav-item has-dropdown{{ if $inSection }} active{{ end }}">
+            <a href="{{ .URL }}" aria-haspopup="true">{{ .Name }} <span class="dropdown-caret" aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown">
+              <li class="{{ if and $inSection (eq $.Kind "section") }}active{{ end }}"><a href="{{ .URL }}">General information</a></li>
+              {{ range partial "edition/all.html" . }}
+              <li class="{{ if eq $.RelPermalink .RelPermalink }}active{{ end }}">
+                <a href="{{ .RelPermalink }}">Edition {{ .Params.year }}{{ if partial "edition/is-upcoming.html" . }} <span class="dropdown-tag">upcoming</span>{{ end }}</a>
+              </li>
+              {{ end }}
+            </ul>
+          </li>
+        {{ else }}
+          <li class="nav-item{{ if $.IsMenuCurrent "main" . }} active{{ end }}">
+            <a href="{{ .URL }}">{{ .Name }}</a>
+          </li>
+        {{ end }}
         {{ end }}
       </ul>
     </nav>
   </div>
 </header>
-

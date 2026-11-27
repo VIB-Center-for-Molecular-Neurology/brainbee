@@ -1,0 +1,2 @@
+{{/* Returns all edition pages (content/competition/<year>/index.md), newest first. */}}
+{{ return sort (where site.RegularPages "Section" "competition") "Params.year" "desc" }}

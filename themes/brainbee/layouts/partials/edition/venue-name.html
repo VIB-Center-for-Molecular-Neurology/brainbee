@@ -1,0 +1,4 @@
+{{/* Returns the venue name, or a "to be announced" text. */}}
+{{ $v := "location to be announced" }}
+{{ with .Params.venue }}{{ with .name }}{{ $v = . }}{{ end }}{{ end }}
+{{ return $v }}

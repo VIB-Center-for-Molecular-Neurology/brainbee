@@ -1,0 +1,15 @@
+{{/*
+  Show a block of edition data inside any page.
+    {{< edition show="schedule" >}}                  current edition
+    {{< edition show="judges" year="2026" >}}        a specific edition
+    {{< edition show="judges" title="" >}}           without heading
+    {{< edition show="judges" fallback="Judges will be announced soon!" >}}
+  show: schedule | venue | dates | prizes | judges | sponsors | winners | photos | registration
+*/}}
+{{ $e := partial "edition/get.html" (.Get "year") }}
+{{ with $e }}
+  {{ $args := dict "edition" . "show" ($.Get "show") "fallback" ($.Get "fallback") }}
+  {{ if isset $.Params "title" }}{{ $args = merge $args (dict "title" ($.Get "title")) }}{{ end }}
+  {{ with $.Get "level" }}{{ $args = merge $args (dict "level" (int .)) }}{{ end }}
+  {{ partial "edition/section.html" $args }}
+{{ end }}

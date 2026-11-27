@@ -1,0 +1,4 @@
+{{/* Returns the formatted event date, e.g. "24 March 2027". */}}
+{{ $d := "" }}
+{{ with .Params.eventDate }}{{ $d = (time.AsTime .).Format "2 January 2006" }}{{ end }}
+{{ return $d }}

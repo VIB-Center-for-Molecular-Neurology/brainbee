@@ -11,7 +11,7 @@ Students must be aged 13 to 18 (19 not included) at the time of the competition 
 {{< /toggle >}}
 
 {{< toggle question="How many students can participate?" >}}
-For this first edition, we expect to have a limit of 30 students. There are no regional qualifying rounds — all registered students compete directly in the national championship. If more students register than we can accommodate, participants will be selected based on the strength of their application.
+The number of places is limited and depends on the venue of each edition (in 2026, 40 students could take part). There are no regional qualifying rounds — all registered students compete directly in the national championship. If more students register than we can accommodate, participants will be selected based on the strength of their application.
 {{< /toggle >}}
 
 {{< toggle question="Is there a limit to how many students can participate from one school?" >}}
@@ -25,7 +25,7 @@ No — participation is completely free.
 ## The Competition Day
 
 {{< toggle question="Where is the competition held?" >}}
-The 2026 National Championship will be held at the **Stadscampus of the University of Antwerp (UAntwerpen)**. The exact room and full programme will be shared with confirmed participants ahead of the event.
+Every edition takes place at a different location. The {{< edition-info "year" >}} National Championship takes place on **{{< edition-info "date" >}}** ({{< edition-info "venue" >}}). The exact room and full programme will be shared with confirmed participants ahead of the event.
 {{< /toggle >}}
 
 {{< toggle question="Can family members attend?" >}}

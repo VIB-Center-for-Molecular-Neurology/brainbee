@@ -1,0 +1,12 @@
+{{/* /competition/ — general information that is the same every year. */}}
+{{ define "main" }}
+<article class="page-content">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+  </header>
+  <div class="page-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

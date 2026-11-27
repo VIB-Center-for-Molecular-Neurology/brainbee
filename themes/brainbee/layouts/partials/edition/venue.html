@@ -1,0 +1,9 @@
+{{ with .Params.venue }}{{ if .name }}
+<p class="venue-address">
+  <strong>{{ .name }}</strong>
+  {{ with .address }}<br>{{ . }}{{ end }}
+  {{ with .rooms }}<br>Rooms: {{ . }}{{ end }}
+  {{ with .mapURL }}<br><a href="{{ . }}" target="_blank" rel="noopener noreferrer">View on map →</a>{{ end }}
+</p>
+{{ with .directions }}<h3>How to get there</h3>{{ $.RenderString (dict "display" "block") . }}{{ end }}
+{{ end }}{{ end }}

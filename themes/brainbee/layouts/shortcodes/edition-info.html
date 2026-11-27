@@ -1,0 +1,24 @@
+{{- /*
+  Inline text about an edition, e.g. "The {{< edition-info "year" >}} edition".
+    field: year | date | venue | city | edition | capacity | deadline | link
+    optional second positional argument (or year="2026"): a specific edition
+*/ -}}
+{{- $field := .Get 0 | default (.Get "field") -}}
+{{- $year := .Get 1 | default (.Get "year") -}}
+{{- $e := partial "edition/get.html" $year -}}
+{{- $out := "" -}}
+{{- with $e -}}
+  {{- $p := .Params -}}
+  {{- $tba := "to be announced" -}}
+  {{- if eq $field "year" }}{{ $out = string $p.year -}}
+  {{- else if eq $field "date" }}{{ $out = partial "edition/date.html" . -}}
+  {{- else if eq $field "venue" }}{{ $out = partial "edition/venue-name.html" . -}}
+  {{- else if eq $field "city" }}{{ $out = or $p.venue.city $tba -}}
+  {{- else if eq $field "edition" }}{{ $out = string $p.edition -}}
+  {{- else if eq $field "capacity" }}{{ $out = string (or $p.capacity $tba) -}}
+  {{- else if eq $field "deadline" }}{{ $out = or $p.registration.deadline $tba -}}
+  {{- else if eq $field "link" }}{{ $out = .RelPermalink -}}
+  {{- else }}{{ errorf "Brain Bee: unknown edition-info field %q in %s" $field $.Position -}}
+  {{- end -}}
+{{- end -}}
+{{- $out -}}
