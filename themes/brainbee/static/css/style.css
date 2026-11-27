@@ -956,3 +956,4 @@ ul, ol {
     min-width: 0;
   }
 }
+.toggle-answer .edition-block { margin-top: 0; }

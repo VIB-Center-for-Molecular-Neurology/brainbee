@@ -16,6 +16,8 @@ Participation in the Belgian Brain Bee is **free**. To complete your registratio
 
 ⚠️ Your registration is only complete once we receive **both** the online form and the recommendation. You will receive a confirmation of participation via email.
 
+Places are allocated on a **first come, first served** basis, in the order in which registrations are completed. The registration is completed once both parts are completed: the registration via the form and forwarding the teacher's recommendation.
+
 Not sure whether you can participate? Check the [rules](/competition/#the-rules) and our [FAQ](/faq/). For any questions, reach out to us at **brainbeebelgium@gmail.com**.
 
 {{< edition show="dates" >}}
