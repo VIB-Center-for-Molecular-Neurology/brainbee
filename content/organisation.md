@@ -7,7 +7,7 @@ draft: false
 
 
 ## About 
-The Belgian Brain Bee is organised under the auspices of the [Belgian Society for Neuroscience (BSN)](https://belgianneuroscience.be/), hosted by the University of Antwerp (UAntwerpen), co-organised with [VIB-CMN](https://cmn.sites.vib.be/en#/) and the UAntwerp Core Facilities [NSF](https://www.neuromicssupportfacility.be/) and [BIOMINA](https://www.biomina.be/).
+The Belgian Brain Bee is organised under the auspices of the [Belgian Society for Neuroscience (BSN)](https://belgianneuroscience.be/), as a collaboration between Belgian universities and research institutions. Every edition takes place at a different location.
 
 ### Organising Committee
 | Core Members | Affiliation |

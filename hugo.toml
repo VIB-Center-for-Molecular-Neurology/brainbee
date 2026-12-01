@@ -22,25 +22,22 @@ summaryLength = 40
   # content/competition/. Uncomment to pin a specific year instead:
   # currentEdition = 2027
 
-  footerText = "The Belgian Brain Bee is organised under the auspices of the [Belgian Society for Neuroscience (BSN)](https://belgianneuroscience.be/), hosted by the University of Antwerp (UAntwerpen), co-organised with [VIB-CMN](https://cmn.sites.vib.be/en#/) and the UAntwerp Core Facilities [NSF](https://www.neuromicssupportfacility.be/) and [BIOMINA](https://www.biomina.be/)."
+  footerText = "The Belgian Brain Bee is organised under the auspices of the [Belgian Society for Neuroscience (BSN)](https://belgianneuroscience.be/), as a collaboration between Belgian universities and research institutions. Every edition takes place at a different location."
 
-  # Logos shown in the footer of every page (organising partners, not per-edition sponsors).
-  [[params.footerLogos]]
-    name = "VIB-CMN"
-    logo = "/images/sponsors/cmn.jpg"
-    url = "https://cmn.sites.vib.be/en#/"
+  # Logos shown in the footer of every page: fixed partners that stay the same
+  # every year (per-edition sponsors go in the edition file instead).
   [[params.footerLogos]]
     name = "BSN"
     logo = "/images/sponsors/bsn.png"
     url = "https://belgianneuroscience.be/"
   [[params.footerLogos]]
-    name = "UAntwerp"
-    logo = "/images/sponsors/uantwerp.png"
-    url = "https://www.uantwerpen.be/"
-  [[params.footerLogos]]
     name = "Stop Alzheimer"
     logo = "/images/sponsors/stop_alzheimer.png"
     url = "https://www.stopalzheimer.be/"
+  [[params.footerLogos]]
+    name = "UCB"
+    logo = "/images/sponsors/ucb.webp"
+    url = "https://www.ucb.com/"
 
   [params.hero]
     title = "Brain Bee Belgium"
