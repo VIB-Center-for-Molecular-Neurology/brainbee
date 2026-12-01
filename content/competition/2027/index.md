@@ -11,14 +11,16 @@ year: 2027
 edition: "2nd"
 date: 2026-11-26          # publish date of this page (keep in the past)
 eventDate: 2027-03-24     # the actual competition day
-summary: "The second edition of the Belgian Brain Bee Championship takes place on 24 March 2027."
+summary: "The second edition of the Belgian Brain Bee Championship takes place on 24 March 2027 in the FORUM of the Ghent University Museum (GUM)."
+image: /images/editions/2027/flyer.jpg
 
 # Leave `name` empty until the location is confirmed → shows "to be announced".
 venue:
-  name: ""
-  city: ""
-  address: ""
-  rooms: ""
+  name: "FORUM, Ghent University Museum (GUM)"
+  city: "Ghent"
+  address: "K.L. Ledeganckstraat 35, 9000 Ghent"
+  rooms: "FORUM (4th floor)"
+  mapURL: "https://www.google.com/maps/search/?api=1&query=GUM+Gents+Universiteitsmuseum+Ledeganckstraat+35+Gent"
   directions: ""
 
 capacity:
@@ -32,7 +34,7 @@ importantDates:
     details: "**Open!** Via the [registration page](/registration/)"
   - milestone: "🧠 National Championship"
     date: "24 March 2027"
-    details: "Location to be announced"
+    details: "FORUM, Ghent University Museum (GUM)"
 
 registration:
   status: open              # soon | open | waitlist | closed
@@ -48,4 +50,8 @@ winners: []
 photos: []
 ---
 
-After a fantastic first edition in 2026, the Belgian Brain Bee is back! The **second Belgian Brain Bee Championship** takes place on **24 March 2027**. The location and registration details will be announced soon.
+After a fantastic first edition in 2026, the Belgian Brain Bee is back! The **second Belgian Brain Bee Championship** takes place on **24 March 2027**. This time, we're heading to Ghent: the competition takes place in the **FORUM of the Ghent University Museum (GUM)**.
+
+[Register now](/registration/) and share the flyer with your friends, classmates and teachers!
+
+<img src="/images/editions/2027/flyer.jpg" alt="Flyer of Brain Bee Belgium 2027: 24 March 2027, FORUM, Ghent University Museum" class="flyer">

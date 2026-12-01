@@ -957,3 +957,13 @@ ul, ol {
   }
 }
 .toggle-answer .edition-block { margin-top: 0; }
+
+/* Flyer image in pages and news items */
+.page-body img.flyer {
+  display: block;
+  max-width: 420px;
+  width: 100%;
+  margin: 1.5rem auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
