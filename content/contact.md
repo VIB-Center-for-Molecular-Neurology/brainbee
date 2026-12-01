@@ -27,6 +27,3 @@ If you are a neuroscientist interested in volunteering as a judge or mentor, we 
 ## Media Inquiries
 
 For press inquiries or interview requests, please contact us by email.
-
----
-*Brain Bee Belgium is organised by the [VIB Center for Molecular Neurology](https://www.vibcmn.be) in collaboration with Belgian universities and research institutions.*
