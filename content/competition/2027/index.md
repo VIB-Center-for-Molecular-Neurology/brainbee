@@ -32,6 +32,9 @@ importantDates:
   - milestone: "📝 Registration opens"
     date: "1 December 2026"
     details: "**Open!** Via the [registration page](/registration/)"
+  - milestone: "⏰ Registration deadline"
+    date: "1 March 2027"
+    details: "Or earlier when all places are taken"
   - milestone: "🧠 National Championship"
     date: "24 March 2027"
     details: "FORUM, Ghent University Museum (GUM)"
@@ -39,7 +42,7 @@ importantDates:
 registration:
   status: open              # soon | open | waitlist | closed
   formURL: "https://docs.google.com/forms/d/e/1FAIpQLSdF9FD_WIHGC5qtIzUUEqgFfXCS9KXG6nY5IqE5TLyLHX-D-Q/viewform"
-  deadline: ""
+  deadline: "1 March 2027"
   recommendationPDF: ""
   recommendationDOCX: "/2027/brainbee_belgium_recommendation.docx"
 

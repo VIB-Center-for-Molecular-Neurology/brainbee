@@ -24,7 +24,7 @@ Registering takes two steps:
 
 ## Be quick!
 
-Places are limited and allocated on a **first come, first served** basis, in the order in which registrations are completed. Your registration is completed once both parts are in: the registration form and your teacher's recommendation. Last year, all places were taken long before the registration deadline, so don't wait too long!
+Places are limited and allocated on a **first come, first served** basis, in the order in which registrations are completed. Your registration is completed once both parts are in: the registration form and your teacher's recommendation. Registration closes on **1 March 2027**, or earlier when all places are taken. Last year, all places were taken long before the registration deadline, so don't wait too long!
 
 ## Who can participate?
 
