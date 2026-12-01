@@ -28,18 +28,18 @@ scheduleNote: ""
 
 importantDates:
   - milestone: "📝 Registration opens"
-    date: "To be announced"
-    details: ""
+    date: "1 December 2026"
+    details: "**Open!** Via the [registration page](/registration/)"
   - milestone: "🧠 National Championship"
     date: "24 March 2027"
     details: "Location to be announced"
 
 registration:
-  status: soon              # soon | open | waitlist | closed
-  formURL: ""
+  status: open              # soon | open | waitlist | closed
+  formURL: "https://docs.google.com/forms/d/e/1FAIpQLSdF9FD_WIHGC5qtIzUUEqgFfXCS9KXG6nY5IqE5TLyLHX-D-Q/viewform"
   deadline: ""
   recommendationPDF: ""
-  recommendationDOCX: ""
+  recommendationDOCX: "/2027/brainbee_belgium_recommendation.docx"
 
 prizes: ""
 judges: []
