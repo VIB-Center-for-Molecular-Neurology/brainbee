@@ -20,20 +20,19 @@ The Belgian Brain Bee is organised under the auspices of the [Belgian Society fo
 | Members|Affiliation|
 |---|---|
 | Anika Perdok | UAntwerp |
-| Liesbeth Vanherp | UAntwerp |
-| Anne Wienand | UAntwerp |
 | Rita Cacace | UAntwerp |
 | Alma Nazlie Mohebiany | UAntwerp |
 | Cristina Teixeira Vicente | UAntwerp |
-| Pieter Van de Walle | UAntwerp |
 | Nicole Wawrzyniak | KU Leuven |
-| Sofie Meulenbergs | UAntwerp |
 | Mélanie Deleneer | UMons |
-| Celeste Laureyssen | UAntwerp |
-| Victoria Rambaud | UGent, BSN |
-| Kato Nauwelaers | UAntwerp |
 | Lisa Koole | UHasselt, Maastricht University, BSN |
 | Emmanuel Mukanu Nzila | Student, initiator |
+| Andrea Estevez-Velez | UAntwerp, BSN |
+| Lien De Schaepmeester | UGent, BSN |
+| Nore van Loon | UGent |
+| Ward Claeys | UGent, BSN |
+| Roma Siugzdaite | UGent |
+| Veronica Testa | UAntwerp |
 
 | Scientific Board | Affiliation |
 |---|---|
@@ -45,6 +44,4 @@ The Belgian Brain Bee is organised under the auspices of the [Belgian Society fo
 | Renzo Mancuso | VIB-UA (CMN) |
 | Vincent Timmerman | VIB-UA (CMN) |
 | Robrecht Raedt | UGent, BSN |
-| Laurence Ris | UMons, BSN |
-| Gilles Pourtois | UGent |
 | Lara Bardi | UGent, BSN |
